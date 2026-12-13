@@ -51,7 +51,7 @@ def build(args):
                     if not base.select(KEYS).equals(extra.select(KEYS)):
                         raise ValueError(f"Different feature keys on day {day}")
                     base = base.hstack(extra.drop(KEYS))
-                if split == "train":
+                if split == "train" and not args.include_inactive:
                     base = base.filter(pl.col("target").max().over("search_id") > 0)
                 path = Path(work) / f"{split}_{day}.parquet"
                 base.write_parquet(path, compression="zstd")
@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--train", type=Path, required=True)
     parser.add_argument("--test", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--include-inactive", action="store_true",
+                        help="Keep searches without actions for pCTR pretraining.")
     build(parser.parse_args())
 
 
