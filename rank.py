@@ -1,6 +1,7 @@
 """Reproduce the v9 reranking stage from an existing v8 score table."""
 
 import argparse
+import os
 from pathlib import Path
 from unicodedata import normalize
 
@@ -149,7 +150,7 @@ def main():
     parser.add_argument("--anchor", type=Path, required=True, help="v8 candidate scores")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path)
-    parser.add_argument("--model-dir", type=Path)
+    parser.add_argument("--model-dir", type=Path, default=os.environ.get("AVITO_MODEL_DIR"))
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
     parser.add_argument("--batch-size", type=int, default=96)
     args = parser.parse_args()
