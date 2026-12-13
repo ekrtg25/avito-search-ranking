@@ -5,7 +5,6 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-
 KEYS = ["search_id", "item_id"]
 HISTORY = ["user_item_views_7d", "user_logcat_views_7d", "user_logcat_hours_since_view"]
 

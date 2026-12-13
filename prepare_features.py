@@ -1,4 +1,4 @@
-"""Build the candidate features used by the pairwise model."""
+"""Build the candidate features used by the first-level and pairwise models."""
 
 import argparse
 from pathlib import Path
@@ -11,7 +11,6 @@ from training.features import HIST, KEYS, history_features, local_features
 from training.intent_features import extract as intent_features
 from training.market_features import market_features
 from training.text_features import text as text_features
-
 
 FLOATS = (
     "pctr", "price", "item_age_days", "user_views_7d", "user_item_views_7d", "user_logcat_views_7d",

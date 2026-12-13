@@ -29,7 +29,7 @@ def peer_features(frame):
         for offset in range(0, len(groups), 256):
             rows = starts[groups[offset:offset+256], None] + np.arange(size)
             v = signals[rows]
-            lp, la, ctr, char, stem_match, idf, loc, region, first, second, views, relative = v.transpose(2, 0, 1)
+            lp, la, ctr, char, stem_match, _idf, loc, region, first, second, views, _relative = v.transpose(2, 0, 1)
             def same(values):
                 return values[:, :, None] == values[:, None, :]
             def distance(values):

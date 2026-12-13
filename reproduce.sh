@@ -43,13 +43,13 @@ components="$work_dir/first_level"
   --output "$work_dir/v8.csv"
 
 "$python" "$code_dir/rank.py" --test "$source_dir/test.csv.gz" --anchor "$work_dir/v8.csv" \
-  --output "$work_dir/submission.csv" --cache-dir "$work_dir/relevance_cache" --device "$device"
+  --output "$work_dir/v9.csv" --device "$device"
 
-"$python" "$source_dir/pack_submission.py" "$work_dir/submission.csv" \
-  --candidates "$source_dir/test.csv.gz" --output "$work_dir/submission-top10.txt"
-"$python" "$code_dir/verify.py" --scores "$work_dir/submission.csv" \
-  --packed "$work_dir/submission-top10.txt" --template "$source_dir/sample_submission.csv"
+final="$work_dir/v10"
+"$python" "$code_dir/rerank_supply.py" --anchor "$work_dir/v9.csv" \
+  --test "$source_dir/test.csv.gz" --output "$final/submission.csv"
 
-"$python" "$code_dir/rerank_supply.py" --anchor "$work_dir/submission.csv" --test "$source_dir/test.csv.gz" --output "$work_dir/v10/submission.csv"
-"$python" "$source_dir/pack_submission.py" "$work_dir/v10/submission.csv" --candidates "$source_dir/test.csv.gz" --output "$work_dir/v10/submission-top10.txt"
-"$python" "$code_dir/verify.py" --scores "$work_dir/v10/submission.csv" --packed "$work_dir/v10/submission-top10.txt" --template "$source_dir/sample_submission.csv"
+"$python" "$source_dir/pack_submission.py" "$final/submission.csv" \
+  --candidates "$source_dir/test.csv.gz" --output "$final/submission-top10.txt"
+"$python" "$code_dir/verify.py" --scores "$final/submission.csv" \
+  --packed "$final/submission-top10.txt" --template "$source_dir/sample_submission.csv"

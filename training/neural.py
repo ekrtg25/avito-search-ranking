@@ -9,7 +9,6 @@ from torch.nn import functional as F
 
 from assemble_anchor import standardize
 
-
 PLR_FEATURES = (
     "pctr", "pctr_rank", "lctr_frommax", "lp", "la", "lp_med_dev", "stem_cover", "q_cover",
     "char3_q", "char2_q", "num_cover", "user_item_views_7d", "user_logcat_views_7d",

@@ -9,7 +9,6 @@ import polars as pl
 from assemble_anchor import load_array, standardize
 from rank import KEYS, load_scores
 
-
 WEIGHTS = np.array([
     .29239046013272585, .28692586596114461, .16363747740058679,
     0., .083221368180667485, .17382482832487534,
@@ -37,7 +36,7 @@ def main():
         frame["score"].to_numpy(),
         .5 * (normalized(args.neural[0]) + normalized(args.neural[1])),
         normalized(args.plr),
-        np.zeros(len(frame)),
+        np.zeros(len(frame)),  # Distillation has zero weight here, but is used in v3.
         normalized(args.market),
         normalized(args.pctr_pretrain),
     ))

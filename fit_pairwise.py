@@ -11,7 +11,6 @@ from scipy.special import expit
 from assemble_anchor import standardize
 from rank import KEYS, load_scores, shortlist
 
-
 ITEM = (
     "lctr", "pctr_rank", "lp", "la", "stem_cover", "char3_q", "num_cover", "local_n", "viewed_item",
     "user_item_views_7d", "user_logcat_view_share_7d", "price_vs_user_logcat_median_7d",
@@ -79,6 +78,8 @@ def score_slates(model, features, scores, rows, legal, threads):
         local = rows[start:start + 320]
         valid = legal[start:start + 320]
         mask = valid[:, :, None] & valid[:, None, :] & distinct
+        if not mask.any():
+            continue
         batch, i, j = np.where(mask)
         pred = model.predict(compare(features, local[batch, i], local[batch, j], i, j),
                              prediction_type="RawFormulaVal", thread_count=threads)

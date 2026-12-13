@@ -8,7 +8,6 @@ from unicodedata import normalize
 import numpy as np
 import polars as pl
 
-
 KEYS = ["search_id", "item_id"]
 STRING_KEYS = dict.fromkeys(KEYS, pl.String)
 MODEL = "Trendyol/TY-ecomm-asure-relevance"

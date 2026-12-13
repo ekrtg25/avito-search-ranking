@@ -3,8 +3,8 @@
 import argparse
 import base64
 import hashlib
-from pathlib import Path
 import zlib
+from pathlib import Path
 
 import numpy as np
 import polars as pl
